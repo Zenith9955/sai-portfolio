@@ -6,20 +6,20 @@ import Cursor from "../components/Cursor";
 import Player from "../components/Player";
 
 const JOBS = [
-  { role: "Senior Software Executive", co: "Onremote Telecom, Noida", when: "May 2026 – Present", pts: ["Led requirements, architecture, and deployment of an in-house CRM and HR management platform (attendance, conveyance claims, leave, and employee workflows) for 50+ internal users.", "Delivered an ITSM helpdesk with automated ticket routing, SLA tracking and multi-tier escalation, cutting average ticket handling time by 30%.", "Built REST API integrations linking customer portals, business apps and automated WhatsApp messaging workflows.", "Implemented real-time device monitoring with anomaly alerts and Python weekly KPI reports for customers.", "Managed CI/CD pipelines across frontend, backend, APIs, databases and AWS."] },
+  { role: "Senior Software Executive", co: "Onremote Telecom, Noida", when: "May 2026 – Present", pts: ["Led requirements, architecture, and deployment of an in-house CRM and HR management platform (attendance, conveyance claims, leave, and employee workflows) for 70+ internal users.", "Delivered an ITSM helpdesk with automated ticket routing, SLA tracking and multi-tier escalation, cutting average ticket handling time by 80%.", "Built REST API integrations linking customer portals, business apps and automated WhatsApp messaging workflows, lifting productivity by 90%+ through the customer portal.", "Implemented real-time device monitoring with anomaly alerts and Python weekly KPI reports for customers.", "Managed CI/CD pipelines across frontend, backend, APIs, databases and AWS."] },
   { role: "Software Developer", co: "Dixon Technologies, Noida", when: "May 2025 – May 2026", pts: ["Gathered requirements from plant and operations teams; built live production dashboards for Lenovo and Acer lines and a master form system covering all stages of manufacturing.", "Designed secure REST APIs in C# and .NET with MySQL, and built React.js front ends for enterprise workflows and daily line reporting.", "Optimized MySQL schemas, stored procedures and queries to improve responsiveness and reduce database load."] },
   { role: "Full Stack Developer", co: "Onremote Telecom, Noida", when: "Nov 2023 – Nov 2024", pts: ["Built responsive company websites with JavaScript, HTML, CSS and Bootstrap using reusable components.", "Developed an IP ping monitoring tool to track uptime and availability of network devices."] },
 ];
 
-// t = title, co = company, d = description, up = latest update, tags = stack
+// t = title, co = company, d = description, up = latest update, tags = stack, link = live URL (optional)
 const WORKS = [
-  { t: "CRM Platform", co: "Onremote Telecom", d: "In-house CRM covering customer and sales workflows with role-based access for 50+ internal users.", up: "Replaced manual spreadsheets across sales and customer tracking.", tags: ["React.js", "Node.js", "SQL Server", "CRM"] },
-  { t: "HR Management System", co: "Onremote Telecom", d: "HR platform with attendance tracking, conveyance claims, leave approvals and role-based employee workflows.", up: "Moved HR attendance and conveyance tracking off manual sheets.", tags: ["React.js", "Node.js", "SQL Server", "HRMS", "Attendance"] },
-  { t: "Helpdesk and Ticket Management", co: "Onremote Telecom", d: "ITSM platform with categorized intake, automated routing, status tracking and role-based access control.", up: "Automated ticket routing and SLA tracking cut average ticket handling time by 30%.", tags: ["ITSM", "RBAC", "Auto routing"] },
+  { t: "CRM Platform", co: "Onremote Telecom", d: "In-house CRM covering customer and sales workflows with role-based access for 70+ internal users.", up: "Replaced manual spreadsheets across sales and customer tracking.", tags: ["React.js", "Node.js", "SQL Server", "CRM"], link: "https://crm.onremote.in/" },
+  { t: "HR Management System", co: "Onremote Telecom", d: "HR platform with attendance tracking, conveyance claims, leave approvals and role-based employee workflows.", up: "Moved HR attendance and conveyance tracking off manual sheets.", tags: ["React.js", "Node.js", "SQL Server", "HRMS", "Attendance"], link: "https://crm.onremote.in/" },
+  { t: "Helpdesk and Ticket Management", co: "Onremote Telecom", d: "ITSM platform with categorized intake, automated routing, status tracking and role-based access control.", up: "Automated ticket routing and SLA tracking cut average ticket handling time by 80%.", tags: ["ITSM", "RBAC", "Auto routing"], link: "https://helpdesk.onremote.in/" },
   { t: "SLA Escalation Matrix and Metrics Engine", co: "Onremote Telecom", d: "Multi-tier escalation rules and scheduled Python pipelines that generate weekly performance scorecards.", up: "Weekly performance scorecards now generate automatically for customers.", tags: ["Python", "SLA", "KPI reports"] },
-  { t: "Customer Onboarding Portal", co: "Onremote Telecom", d: "Self-service portal built with React.js, Next.js and REST APIs, with automated form validation.", up: "Self-service onboarding went live with automated form validation.", tags: ["React.js", "Next.js", "REST APIs"] },
-  { t: "Inventory Management System", co: "Onremote Telecom", d: "Centralized inventory module with live stock status that reduced stock discrepancies.", up: "Live stock status reduced stock discrepancies across the team.", tags: ["Inventory", "Live stock"] },
-  { t: "Company Website", co: "Onremote Telecom", d: "Responsive company website built with Next.js and reusable components.", up: "The company website now runs on Next.js.", tags: ["Next.js", "React.js", "Responsive"] },
+  { t: "Customer Onboarding Portal", co: "Onremote Telecom", d: "Self-service portal built with React.js, Next.js and REST APIs, with automated form validation.", up: "Self-service onboarding went live with automated form validation, lifting productivity by 90%+.", tags: ["React.js", "Next.js", "REST APIs"] },
+  { t: "Inventory Management System", co: "Onremote Telecom", d: "Centralized inventory module with live stock status that reduced stock discrepancies.", up: "Live stock status reduced stock discrepancies across the team.", tags: ["Inventory", "Live stock"], link: "https://inventory.onremote.in/" },
+  { t: "Company Website", co: "Onremote Telecom", d: "Responsive company website built with Next.js and reusable components.", up: "The company website now runs on Next.js.", tags: ["Next.js", "React.js", "Responsive"], link: "https://onremote.in/" },
   { t: "Lenovo Production Dashboard and Master Form", co: "Dixon Technologies", d: "Live production dashboard for the Lenovo line, paired with a master form that tracks every stage of manufacturing.", up: "Plant teams get live Lenovo line status with end-to-end stage tracking.", tags: ["C#", ".NET", "React.js", "MySQL", "Master Form"] },
   { t: "Acer Production Dashboard and Master Form", co: "Dixon Technologies", d: "Live production dashboard for the Acer line, paired with a master form that tracks every stage of manufacturing.", up: "Plant teams get live Acer line status with end-to-end stage tracking.", tags: ["C#", ".NET", "React.js", "MySQL", "Master Form"] },
 ];
@@ -141,6 +141,20 @@ const ProjectSlider = ({ items }) => {
                 <small className="up">Latest update</small>
                 <p>{w.up}</p>
                 <ul>{w.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+                {w.link && (
+                  <a
+                    className="wk-link"
+                    href={w.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    tabIndex={k === i ? 0 : -1}
+                    data-cursor
+                    aria-label={`Visit ${w.t} (opens in a new tab)`}
+                    style={{ display: "inline-block", marginTop: "1rem", textDecoration: "underline", textUnderlineOffset: "4px" }}
+                  >
+                    Visit live ↗
+                  </a>
+                )}
               </div>
             </article>
           ))}
@@ -433,8 +447,8 @@ export default function Page() {
         <div className="skills">
           <div className="sk"><div className="sk-track">{[...SKILLS, ...SKILLS].map(([k, v], idx) => <div className="sk-item" key={k + idx}><b>{k}</b>{v}</div>)}</div></div>
           <div className="stats">
-            <div style={{ height: "40%" }}>30%<span>faster ticket handling</span></div>
-            <div style={{ height: "70%" }}>50+<span>CRM users</span></div>
+            <div style={{ height: "40%" }}>80%<span>faster ticket handling</span></div>
+            <div style={{ height: "70%" }}>70+<span>CRM users</span></div>
             <div style={{ height: "100%", background: "var(--red)", color: "var(--ink)" }}>2+<span>years building</span></div>
           </div>
         </div>
